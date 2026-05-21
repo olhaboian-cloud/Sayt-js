@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"> 
+<title>Система реєстрації абітурієнтів</title>
+<link rel="stylesheet" href="r.css">
+</head>
+
+<body>
+
+<header>
+  <div class="header-block">
+    <h1>Академія інженерії та IT (ІП-25-1(1))</h1> 
+    <p>Система реєстрації абітурієнтів</p>
+  </div>
+  <div>
+    <span id="time"></span>
+  </div>
+</header>
+
+<main>
+
+<section id="home" class="active">
+  <div class="hero">
+    <h2>Реєстрація абітурієнтів</h2>
+    <p>Керуйте вступниками легко</p>
+
+    <div class="hero-buttons">
+      <button id="bachelorBtn">Бакалаврат</button>
+      <button id="masterBtn">Магістратура</button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature" data-page="list"><h3>📋 Облік</h3></div>
+    <div class="feature" data-page="stats"><h3>📊 Статистика</h3></div>
+    <div class="feature" data-page="feedbacks"><h3>💬 Відгуки</h3></div>
+  </div>
+</section>
+
+<section id="list">
+  <div class="filters">
+  <input id="searchInput" placeholder="Введіть прізвище або ім'я для пошуку...">
+
+  <select id="typeFilter">
+    <option value="all">Всі</option>
+    <option value="bachelor">Бакалаврат</option>
+    <option value="master">Магістратура</option>
+  </select>
+
+  <button id="sortBtn">Сортувати за балом ↓</button>
+</div>
+  <h2>Бакалаврат</h2>
+  <div id="bachelorList"></div>
+
+  <h2>Магістратура</h2>
+  <div id="masterList"></div>
+</section>
+
+<section id="add">
+  <h2 id="formTitle">Реєстрація</h2>
+   <div class="form-container">
+
+  <form id="form">
+    <input id="lastName" placeholder="Прізвище" required>
+    <input id="firstName" placeholder="Ім'я" required>
+    <input id="phone" placeholder="Телефон">
+    <input id="email" placeholder="Email">
+    <input id="specialty" placeholder="Спеціальність">
+    <input id="score" placeholder="Бал">
+    <button type="submit">Зберегти</button>
+  </form>
+   <div class="info-panel" id="infoPanel">
+    
+  </div>
+  </div>
+</section>
+
+<section id="stats">
+  <h2>Статистика</h2>
+  <p id="statsText"></p>
+    <canvas id="scoreChart"></canvas>
+</section>
+
+<section id="feedbacks">
+  <h2>Відгуки користувачів</h2>
+  <div id="feedbackList"></div>
+</section>
+
+<!-- MODAL -->
+<div id="feedbackModal" class="modal">
+  <div class="modal-content">
+    <button class="close">&times;</button>
+
+    <h3>Дати відгук</h3>
+
+    <form id="feedbackForm">
+      <input id="fbName" placeholder="Ваше ім'я" required>
+      <input id="fbEmail" placeholder="Email" required>
+      <input id="fbPhone" placeholder="Номер телефону:" required>
+
+      <div id="emojiRating" class="emoji-rating">
+        <span data-value="1">😡</span>
+        <span data-value="2">😕</span>
+        <span data-value="3">😐</span>
+        <span data-value="4">🙂</span>
+        <span data-value="5">😍</span>
+      </div>
+
+      <textarea id="fbMessage" placeholder="Опишіть ..." rows="4" required></textarea>
+      <button type="submit">Відправити</button>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <button id="feedbackBtn">✉️ Дати відгук</button>
+  <p>© 2026</p>
+  <p>Браузер користувача: <span id="browserInfo"></span></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
